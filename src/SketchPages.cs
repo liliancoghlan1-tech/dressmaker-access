@@ -50,7 +50,7 @@ namespace DressmakerAccess
 
         private static string Section(Sketchbook b) => Traverse.Create(b).Field("_viewingSection").GetValue()?.ToString();
 
-        internal static string Kind(QuestState q)
+        internal static string Kind(QuestRecord q)
         {
             QuestDefinition d = q?.questDefinition;
             if (d == null) return "Dress";
@@ -59,7 +59,7 @@ namespace DressmakerAccess
             return "Commission";
         }
 
-        private static string Title(QuestState q)
+        private static string Title(QuestRecord q)
         {
             QuestDefinition d = q.questDefinition;
             if (d == null || d == QuestDefinition.RepeatingQuest)
@@ -80,7 +80,7 @@ namespace DressmakerAccess
                     int i = OldIndex(b);
                     if (i < 0 || i >= pp.completedQuests.Count)
                         return "Finished dresses.";
-                    QuestState q = pp.completedQuests[i];
+                    QuestRecord q = pp.completedQuests[i];
                     return $"Finished dress {i + 1} of {pp.completedQuests.Count}. {Kind(q)}{Title(q)}. Arrows or Tab read the dress line by line.";
                 }
                 case "WipZone":

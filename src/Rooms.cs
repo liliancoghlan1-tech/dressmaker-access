@@ -186,7 +186,7 @@ namespace DressmakerAccess
                     }
                     if (p.activeCommissions.Count > 1)
                         sb.Append($"Dress {p.activeCommissionIndex + 1} of {p.activeCommissions.Count} in progress; switch with Page Up and Page Down in the sketchbook. ");
-                    string req = Speech.Clean(d.GetRequirementsString().Replace("\n", ". "));
+                    string req = Speech.Clean(q.GetRequirementsString().Replace("\n", ". "));
                     var dress = gm.activeDress;
                     if (dress != null)
                         sb.Append($"The dress so far scores quality {Mathf.RoundToInt(dress.GetQualityScore())}. ");

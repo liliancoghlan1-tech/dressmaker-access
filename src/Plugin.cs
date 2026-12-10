@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace DressmakerAccess
 {
-    [BepInPlugin("lilian.dressmakeraccess", "Dressmaker Access", "0.9.5")]
+    [BepInPlugin("lilian.dressmakeraccess", "Dressmaker Access", "0.9.5.1")]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;

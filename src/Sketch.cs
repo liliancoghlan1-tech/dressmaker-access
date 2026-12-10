@@ -26,10 +26,6 @@ namespace DressmakerAccess
             AccessTools.FieldRefAccess<VariantSelector, int>("_selected");
         private static readonly AccessTools.FieldRef<VariantSelector, int> VariantCount =
             AccessTools.FieldRefAccess<VariantSelector, int>("_count");
-        private static readonly System.Reflection.MethodInfo SwatchUpdatePlacement =
-            AccessTools.Method(typeof(SketchbookFabric), "UpdatePlacement");
-        private static readonly System.Reflection.MethodInfo SwatchRemovePlacement =
-            AccessTools.Method(typeof(SketchbookFabric), "RemovePlacement");
 
         internal static Sketchbook Book
         {
@@ -226,9 +222,7 @@ namespace DressmakerAccess
             s.transform.position = SwatchSpot(b, b.fabricSamplesDraft.Count - 1);
             s.transform.SetParent(b.fabricSampleParent, worldPositionStays: true);
             s.placement.pos = s.transform.localPosition;
-            SwatchUpdatePlacement.Invoke(s, null);
-            b.UpdateTags();
-            SingletonBehaviour<SidebarInventory>.Instance.RefreshFavourites();
+            b.PlaceSwatch(s);
             Speech.Say($"Added a {fabric.PrettyName} swatch to the sketch. " + StyleSummary(b, full: false));
         }
 
@@ -258,11 +252,8 @@ namespace DressmakerAccess
         private static void RemoveSwatch(Sketchbook b, SketchbookFabric s)
         {
             string name = SwatchName(s);
-            b.fabricSamplesDraft.Remove(s);
-            SwatchRemovePlacement.Invoke(s, null);
+            b.RemoveSwatch(s);
             s.gameObject.SmartDestroy();
-            b.UpdateTags();
-            SingletonBehaviour<SidebarInventory>.Instance.RefreshFavourites();
             Speech.Say($"Removed {name}. " + StyleSummary(b, full: false));
         }
 
@@ -279,12 +270,12 @@ namespace DressmakerAccess
         internal static string StyleSummary(Sketchbook b, bool full)
         {
             var weights = TagWeights(b) ?? new Dictionary<ItemTag, float>();
-            QuestDefinition q = PlayerProgress.Current?.CurrentQuestDefinition;
+            QuestState q = PlayerProgress.Current?.currentQuestState;
             var sb = new StringBuilder();
             var mentioned = new HashSet<ItemTag>();
             if (q != null)
             {
-                foreach (QuestRequirement r in q.ActiveRequirements(PlayerProgress.Current))
+                foreach (QuestRequirement r in q.CompletionRequirements)
                 {
                     if (r is TagScoreRequirement t && t.tag != null)
                     {
