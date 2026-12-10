@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Framework;
 using HarmonyLib;
 using UnityEngine;
 
@@ -221,7 +220,7 @@ namespace DressmakerAccess
             int i = OldIndex(b);
             if (pp == null || i < 0 || i >= pp.completedQuests.Count)
                 return lines;
-            QuestState q = pp.completedQuests[i];
+            QuestRecord q = pp.completedQuests[i];
             QuestDefinition def = q.questDefinition;
             bool rack = def == QuestDefinition.RepeatingQuest;
             lines.Add($"{SketchPages.Kind(q)}{(rack ? "" : ": " + Speech.Clean(def.PrettyName))}. Finished dress {i + 1} of {pp.completedQuests.Count}.");
@@ -231,7 +230,7 @@ namespace DressmakerAccess
                 lines.Add("Given to " + q.dressRecipient.PrettyName + ".");
             if (!rack)
             {
-                string summary = Speech.Clean(SingletonBehaviour<GameManager>.Instance.GetQuestSummary(def));
+                string summary = Speech.Clean(q.Summary);
                 if (!string.IsNullOrEmpty(summary) && !summary.StartsWith("Could not find"))
                     lines.Add(summary);
             }
@@ -254,7 +253,7 @@ namespace DressmakerAccess
                     lines.Add("Score: " + string.Join(", ", parts) + ".");
                 }
             }
-            lines.AddRange(DressLines(q.dress));
+            lines.AddRange(DressLines(pp.GetSealedDress(q)?.dress));
             return lines;
         }
 

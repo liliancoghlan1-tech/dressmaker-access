@@ -71,12 +71,6 @@ namespace DressmakerAccess
                 return false;
             }
         }
-
-        [HarmonyPatch(typeof(ScreenshotCapture), nameof(ScreenshotCapture.GetThumbnailPath))]
-        private static class ThumbPatch
-        {
-            private static void Postfix(ref string __result) => __result = Redirect(__result);
-        }
     }
 }
 

@@ -135,7 +135,7 @@ namespace DressmakerAccess
         internal static string Styles(List<TagWeight> weights, int others)
         {
             if (weights == null || weights.Count == 0) return "";
-            var wanted = new HashSet<ItemTag>(PlayerProgress.Current?.CurrentQuestDefinition?.GetQuestTags() ?? new List<ItemTag>());
+            var wanted = new HashSet<ItemTag>(PlayerProgress.Current?.currentQuestState?.GetQuestTags() ?? new List<ItemTag>());
             var ordered = weights.Where(t => t.tag != null && t.weight != 0).OrderByDescending(t => t.weight).ToList();
             var take = ordered.Where(t => wanted.Contains(t.tag)).Concat(ordered.Where(t => !wanted.Contains(t.tag)).Take(others));
             return string.Join(", ", take.Select(t => $"{t.tag.PrettyName} {Mathf.RoundToInt(t.weight)}"));
